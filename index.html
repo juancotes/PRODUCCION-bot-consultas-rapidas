@@ -1,0 +1,27 @@
+<!doctype html><meta charset="utf-8">
+<title>Dev – Probar Worker</title>
+<body style="font-family:system-ui;padding:20px">
+  <h1>Dev – Pruebas Worker</h1>
+  <p id="o"></p>
+  <button id="b1">GET /health</button>
+  <button id="b2">POST /chat</button>
+  <pre id="out" style="background:#111;color:#eee;padding:12px;border-radius:8px;min-height:140px"></pre>
+<script>
+const W = "https://sig-proxy.juan-cotes.workers.dev"; // << tu worker base
+const out = (x)=>document.getElementById('out').textContent = typeof x==="string"?x:JSON.stringify(x,null,2);
+
+document.getElementById('b1').onclick = async ()=>{
+  const r = await fetch(W + "/health");
+  out({status:r.status, aco:r.headers.get("access-control-allow-origin"), json: await r.json()});
+};
+
+document.getElementById('b2').onclick = async ()=>{
+  const r = await fetch(W + "/chat", {
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({messages:[{role:"user",content:"Prueba simple"}]})
+  });
+  out({status:r.status, aco:r.headers.get("access-control-allow-origin"), json: await r.json()});
+};
+</script>
+</body>
